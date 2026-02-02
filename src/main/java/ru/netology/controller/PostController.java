@@ -2,6 +2,7 @@ package ru.netology.controller;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import org.springframework.stereotype.Controller;
 import ru.netology.model.Post;
 import ru.netology.service.PostService;
 
@@ -10,6 +11,7 @@ import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
 
+@Controller
 public class PostController {
     private static final Gson GSON = new GsonBuilder().create();
     private static final String CONTENT_TYPE_JSON = "application/json";
