@@ -1,7 +1,7 @@
 package ru.netology.servlet;
 
-
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import ru.netology.config.JavaConfig;
 import ru.netology.controller.PostController;
 
 import javax.servlet.http.HttpServlet;
@@ -18,10 +18,13 @@ public class MainServlet extends HttpServlet {
 
     private PostController controller;
 
+
     @Override
-    public void init () {
-        final var context = new AnnotationConfigApplicationContext("com.organization");
-        controller = context.getBean(PostController.class);
+    public void init() {
+        final var context = new AnnotationConfigApplicationContext(JavaConfig.class);
+
+        // получаем по имени бина
+        controller = (PostController) context.getBean("postController");
     }
 
     @Override
